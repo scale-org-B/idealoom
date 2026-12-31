@@ -1,0 +1,3 @@
+[submodule "assembl/semantic/ontology"]
+	path = assembl/semantic/ontology
+	url = git://github.com/conversence/ontology.git

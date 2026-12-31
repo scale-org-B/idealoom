@@ -1,0 +1,29 @@
+{
+  "name": "assembl",
+  "version": "1.0.0",
+  "homepage": "https://github.com/assembl/assembl",
+  "authors": [
+    "Andre Farzat <andrefarzat@gmail.com>",
+    "Gaby Hourlier <gaby.hourlier@gmail.com>"
+  ],
+  "description": "I4P online debate and synthesis platform",
+  "license": "MIT",
+  "private": true,
+  "ignore": [
+    "**/.*",
+    "node_modules",
+    "bower",
+    "test",
+    "tests"
+  ],
+  "dependencies": {
+    "ink": "~1.0.5",
+    "Backbone.Subset": "https://github.com/assembl/Backbone.Subset.git#~0.1.1",
+    "jquery.dotdotdot": "https://github.com/assembl/jQuery.dotdotdot.git#fix-paragraph-and-read-more-not-showing"
+  },
+  "resolutions": {
+    "underscore": "1.8.3",
+    "jquery": "3.2.1",
+    "backbone": "1.3.3"
+  }
+}

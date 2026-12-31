@@ -1,0 +1,39 @@
+#dropdb -U assembl assembl
+#createdb -U assembl assembl
+#idealoom-db-manage local.ini bootstrap
+
+#In pshell iloom:local.ini, paste:
+
+from assembl.auth.models import *
+from assembl.synthesis.models import *
+from assembl.source.models import *
+import transaction
+
+#This shouldn't be needed, but in the meantime to make it run...
+agent = AgentProfile(name="Dummy agent")
+user = User(username="ben", profile=agent)
+discussion = Discussion(
+    topic=u"Jack Layton sample discussion",
+    slug=u"jacklayton", 
+    owner=user
+)
+
+create_default_permissions(db, discussion)
+
+mailbox = Mailbox(
+    name="jack layton",
+    host="coeus.ca",
+    port=143,
+    use_ssl=False,
+    folder="inbox",
+    password="jacklayton",
+    username="jacklayton"
+)
+
+
+mailbox.discussion = discussion
+
+mailbox.import_content()
+
+transaction.commit()
+
